@@ -2,7 +2,7 @@
 
 A small internal tool for a freight carrier that moves LTL, truckload and intermodal loads. It shows which shipments need attention, lets a dispatcher move a shipment through its workflow, and validates new bookings. All data is made-up sample data.
 
-**Stack:** Python 3.12, FastAPI, SQLite, vanilla JavaScript front end, pytest, Docker, GitHub Actions.
+**Stack:** Python 3.12, FastAPI, SQLite, vanilla JavaScript front end, pytest, Docker.
 
 ## What it does
 
