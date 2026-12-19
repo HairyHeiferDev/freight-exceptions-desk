@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Freight Exceptions Desk (demo)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main>
+<h1>Freight exceptions desk</h1>
+<p class="note">A demo of an internal tool for a carrier running LTL, truckload and intermodal freight. All shipments, customers and references are made-up sample data, served by a Python API with a SQLite database.</p>
+
+<div class="who" id="who" hidden>
+  <span>Signed in as <b id="who-name"></b></span>
+  <button class="chip" id="signout" type="button">Sign out</button>
+  <button class="chip" id="signout-all" type="button">Sign out everywhere</button>
+</div>
+
+<form class="auth" id="auth" hidden>
+  <div class="bar"><button class="chip" id="tab-login" type="button" aria-pressed="true">Sign in</button><button class="chip" id="tab-reg" type="button" aria-pressed="false">Create account</button></div>
+  <div class="add">
+    <label>Username<input id="au-user" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+    <label>Password<input id="au-pass" type="password" autocomplete="current-password" required></label>
+  </div>
+  <p class="note" id="au-hint" hidden>Username: 3 to 30 letters, numbers, dots, dashes or underscores. Password: at least 10 characters, not common, not containing your username.</p>
+  <button class="go msg" id="au-go" type="submit">Sign in</button>
+  <div class="err msg" id="au-err" role="alert"></div>
+</form>
+
+<div id="app" hidden>
+<div class="flash" id="flash" role="status"></div>
+<div class="stats" id="stats"></div>
+
+<div class="bar" id="filters">
+  <button class="chip" data-s="All" aria-pressed="true">All services</button>
+  <button class="chip" data-s="LTL" aria-pressed="false">LTL</button>
+  <button class="chip" data-s="Truckload" aria-pressed="false">Truckload</button>
+  <button class="chip" data-s="Intermodal" aria-pressed="false">Intermodal</button>
+  <button class="chip" id="exOnly" aria-pressed="false">Exceptions only</button>
+  <button class="chip" id="showCancelled" aria-pressed="false">Show cancelled</button>
+  <input id="q" type="search" maxlength="100" placeholder="Search reference, customer, city" aria-label="Search shipments">
+  <select id="sort" aria-label="Sort shipments"><option value="eta">Sort: ETA soonest</option><option value="flags">Sort: Most urgent</option><option value="ref">Sort: Reference</option></select>
+</div>
+
+<div class="scroll"><table>
+<thead><tr><th>Reference</th><th>Service</th><th>Lane</th><th>ETA</th><th>Status</th><th>Flags</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<div class="pager"><span id="count"></span><button class="chip" id="more" type="button" hidden>Show more</button><a class="chip" id="export" href="/api/shipments.csv">Export CSV</a></div>
+
+<h2>Exceptions by type</h2>
+<div id="chart"></div>
+
+<h2>Add a shipment</h2>
+<details>
+<summary>New booking with data checks</summary>
+<div class="add">
+  <label>Reference<input id="f-ref" placeholder="CLK-48215"><span class="err" id="e-ref"></span></label>
+  <label>Service<select id="f-svc"><option>LTL</option><option>Truckload</option><option>Intermodal</option></select></label>
+  <label>Customer (optional)<input id="f-c" maxlength="60" placeholder="Harbour Paper"><span class="err" id="e-c"></span></label>
+  <label>Origin<input id="f-o" placeholder="Concord"><span class="err" id="e-o"></span></label>
+  <label>Destination<input id="f-d" placeholder="Montreal"><span class="err" id="e-d"></span></label>
+  <label>Pickup<input id="f-p" type="date"><span class="err" id="e-p"></span></label>
+  <label>ETA<input id="f-e" type="date"><span class="err" id="e-e"></span></label>
+</div>
+<button class="go msg" id="save" type="button">Add shipment</button>
+<div class="msg" id="saved" role="status"></div>
+</details>
+
+<h2>Account</h2>
+<details>
+<summary>Change password</summary>
+<form class="add" id="pw-form">
+  <label>Current password<input id="pw-cur" type="password" autocomplete="current-password" required></label>
+  <label>New password<input id="pw-new" type="password" autocomplete="new-password" required></label>
+  <div class="stack"><span>&nbsp;</span><button class="go" type="submit">Change password</button></div>
+</form>
+<div class="err msg" id="pw-err" role="alert"></div>
+<p class="note">Changing your password signs you out on every other device.</p>
+</details>
+
+<p class="foot"><button class="chip" id="reset" type="button">Reset demo data</button><br>Checks (enforced by the API): reference format and uniqueness, origin different from destination, ETA after pickup. A delivered shipment with no proof of delivery stays flagged until one is recorded. Every change is recorded in the shipment's history.</p>
+</div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
