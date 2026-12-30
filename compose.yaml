@@ -1,0 +1,19 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+    volumes:
+      - exceptions-data:/data
+    develop:
+      watch:
+        - action: sync
+          path: ./app
+          target: /srv/app
+        - action: rebuild
+          path: ./requirements.txt
+
+volumes:
+  exceptions-data:
+EOF
